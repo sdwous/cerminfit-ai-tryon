@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CerminFit — See it on you before you buy it</title><meta name="description" content="AI virtual try-on storefront powered by Clothsy AI. Upload one photo, try every garment, buy with confidence, return less.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪞</text></svg>">
+<style>
+:root{--ink:#14101f;--mut:#6b6478;--acc:#6d28d9;--acc2:#db2777;--bg:#faf8ff;--card:#fff;--line:#e9e2f5;--ok:#047857}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 20px}.logo{font-weight:900;font-size:24px;letter-spacing:-.5px}.logo b{color:var(--acc)}
+.nav nav{display:flex;gap:18px;margin-left:auto;font-weight:600;color:var(--mut)}.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--acc)}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700}.pill:hover{border-color:var(--acc);color:var(--acc)}
+.hero{max-width:1180px;margin:auto;padding:56px 20px 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.eyebrow{display:inline-block;background:#ede9fe;color:var(--acc);font-weight:800;padding:6px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-1.5px;margin:16px 0}h1 .grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;color:var(--mut);line-height:1.55}.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:14px 22px;font-weight:800;text-decoration:none;display:inline-block}.btn:hover{background:#5b21b6}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.stats{display:flex;gap:28px;flex-wrap:wrap}.stats b{font-size:26px;display:block}.stats span{color:var(--mut);font-size:13px}
+.heroimg{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(109,40,217,.25);position:relative}.heroimg img{width:100%;height:520px;object-fit:cover;display:block}
+.badge{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.95);border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+section{max-width:1180px;margin:auto;padding:44px 20px}h2{font-size:34px;letter-spacing:-.8px;margin:0 0 8px}.sub{color:var(--mut);font-size:17px;margin:0 0 24px;line-height:1.5}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.tools input,.tools select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700}.chip.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,16,31,.12)}
+.card .ph{position:relative}.card .ph img{width:100%;height:300px;object-fit:cover;display:block}.tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800}
+.heart{position:absolute;top:10px;right:10px;border:0;background:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.heart.on{color:var(--acc2)}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.body h3{margin:0;font-size:18px}.meta{color:var(--mut);font-size:14px}.price{font-weight:900;font-size:19px}.price s{color:var(--mut);font-weight:500;font-size:15px;margin-left:6px}
+.sizes{display:flex;gap:6px}.sizes button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-weight:700}.sizes button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;gap:8px;margin-top:auto}.add{flex:1;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800}.add:hover{background:#000}
+.tryon{min-height:46px}.note{font-size:13px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}.step .n{font-size:34px}.step h3{margin:10px 0 6px}.step p{color:var(--mut);line-height:1.55;margin:0}
+.panel{background:linear-gradient(135deg,#2e1065,#831843);color:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.panel p{color:#e9d5ff;line-height:1.6}.panel label{display:block;font-weight:700;margin:14px 0 6px}.panel input,.panel select{width:100%;padding:12px;border-radius:12px;border:0;font:inherit}
+.result{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:20px;align-self:center}.result b{font-size:30px}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.quiz label{display:block;font-weight:800;margin:16px 0 8px}.opts{display:flex;gap:8px;flex-wrap:wrap}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}summary{font-weight:800;cursor:pointer}details p{color:var(--mut);line-height:1.6}
+footer{background:var(--ink);color:#cfc8e6;padding:44px 20px;margin-top:30px}footer .in{max-width:1180px;margin:auto;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+drawer{position:fixed;inset:0;background:rgba(20,16,31,.45);display:none;z-index:80}drawer.open{display:block}
+.sheet{position:absolute;right:0;top:0;height:100%;width:min(400px,92vw);background:#fff;padding:24px;overflow:auto}.sheet h3{margin-top:0;font-size:24px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;transition:.3s;z-index:90;max-width:92vw;text-align:center}#toast.show{transform:translate(-50%,0)}
+@media(max-width:820px){.hero,.panel,.quiz{grid-template-columns:1fr}.nav nav{display:none}.heroimg img{height:380px}}
+:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+</style></head><body>
+<header><div class="nav"><div class="logo">🪞 Cermin<b>Fit</b></div><nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#fit">Fit advisor</a><a href="#quiz">Style quiz</a><a href="#faq">FAQ</a></nav>
+<button class="pill" id="wishBtn" aria-label="Wishlist">♡ <span id="wishN">0</span></button><button class="pill" id="cartBtn">🛍 Bag (<span id="cartN">0</span>)</button></div></header>
+
+<div class="hero"><div><span class="eyebrow">✨ AI virtual try-on · powered by Clothsy AI</span>
+<h1>See it on <span class="grad">you</span>,<br>before you buy it.</h1>
+<p class="lede">CerminFit turns any product photo into a personal fitting room. Upload one full-body photo, try every garment in seconds, pick the right size with our fit advisor — and stop guessing, stop returning.</p>
+<div class="cta"><a class="btn" href="#shop">👗 Try the collection</a><a class="btn ghost" href="#how">How it works</a></div>
+<div class="stats"><div><b data-count="30">0</b><span>seconds per try-on</span></div><div><b data-count="38">0</b><span>% fewer returns*</span></div><div><b data-count="8">0</b><span>curated pieces live</span></div></div>
+<p class="note">*Industry estimate for virtual try-on; demo storefront for HackTheFashion Global'26. No account, no card — judges can test instantly.</p></div>
+<div class="heroimg"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=80" alt="Happy shopper with bags"><div class="badge">🪞 One photo → every outfit<br><span class="note">Private by design · photo handled by Clothsy AI</span></div></div></div>
+
+<section id="shop"><h2>The fitting-room collection</h2><p class="sub">Tap <b>Try it on</b> on any piece, add your photo, and Clothsy AI renders the garment on you. Then choose a size and add it to your bag.</p>
+<div class="tools"><input id="q" type="search" placeholder="🔎 Search pieces…" aria-label="Search products">
+<button class="chip on" data-cat="all">All</button><button class="chip" data-cat="tops">Tops</button><button class="chip" data-cat="dresses">Dresses</button><button class="chip" data-cat="outerwear">Outerwear</button><button class="chip" data-cat="bottoms">Bottoms</button>
+<select id="sort" aria-label="Sort"><option value="pop">Most loved</option><option value="lo">Price: low → high</option><option value="hi">Price: high → low</option></select></div>
+<div class="grid" id="grid"></div><p class="note" id="empty" hidden>No pieces match — try another search.</p></section>
+
+<section id="how"><h2>How it works</h2><p class="sub">Three steps, under a minute, no app install.</p><div class="steps">
+<div class="step"><div class="n">👗</div><h3>1 · Pick a piece</h3><p>Browse the collection and tap “Try it on” on anything you like — tops, dresses, jackets, denim.</p></div>
+<div class="step"><div class="n">📸</div><h3>2 · Add one photo</h3><p>A full-body photo facing the camera works best. Clothsy AI keeps the garment's fabric, drape and details true to the product shot.</p></div>
+<div class="step"><div class="n">🪞</div><h3>3 · See yourself in it</h3><p>Get a photorealistic result in seconds, compare pieces side by side in your wishlist, then buy the one that truly fits your life.</p></div>
+<div class="step"><div class="n">🌱</div><h3>4 · Return less</h3><p>Confident choices mean fewer parcels shipped back — less cost for stores, less CO₂ for everyone.</p></div></div></section>
+
+<section id="fit"><div class="panel"><div><h2>📏 Fit advisor</h2><p>Try-on shows the look; the fit advisor nails the size. Enter your measurements and preferred fit — we estimate your size for this collection's grading.</p>
+<label for="h">Height (cm)</label><input id="h" type="number" value="165" min="120" max="220">
+<label for="w">Weight (kg)</label><input id="w" type="number" value="58" min="35" max="180">
+<label for="pref">Preferred fit</label><select id="pref"><option value="0">True to size</option><option value="1">Relaxed / oversized</option><option value="-1">Slim / tailored</option></select>
+<p><button class="btn" id="fitGo" style="background:#fff;color:#6d28d9">Recommend my size</button></p></div>
+<div class="result" id="fitOut" aria-live="polite"><span>Your recommended size</span><br><b>—</b><p>Fill in your measurements and tap the button. Between sizes? We will tell you which way to go for dresses vs. denim.</p></div></div></section>
+
+<section id="quiz"><div class="quiz"><div><h2>🎨 30-second style quiz</h2><p class="sub">Tell us the vibe; we point you to your first try-on.</p>
+<label>Occasion</label><div class="opts" data-q="occ"><button class="chip" data-v="dresses">💃 Event</button><button class="chip" data-v="tops">☕ Everyday</button><button class="chip" data-v="outerwear">🧥 Statement</button><button class="chip" data-v="bottoms">👖 Essentials</button></div>
+<label>Budget</label><div class="opts" data-q="bud"><button class="chip" data-v="lo">Under $40</button><button class="chip" data-v="hi">Investment piece</button></div>
+<p><button class="btn" id="quizGo">Show my match</button></p></div>
+<div class="result" style="background:#faf8ff;border-color:var(--line);color:var(--ink)" id="quizOut" aria-live="polite"><b style="font-size:22px">Your match appears here ✨</b><p class="note">Answer both questions and we will highlight the best piece to try on first.</p></div></div></section>
+
+<section><h2>🌍 Why try-on matters</h2><p class="sub">Fashion e-commerce returns run at 20–30%, and every returned parcel burns fuel twice. Drag the slider: if a store ships <b id="ordersN">1,000</b> orders a month…</p>
+<input id="orders" type="range" min="100" max="10000" step="100" value="1000" style="width:100%" aria-label="Monthly orders">
+<div class="steps" style="margin-top:18px"><div class="step"><h3 id="retAvoid">—</h3><p>returns avoided per month at a 38% reduction of a 25% return rate</p></div>
+<div class="step"><h3 id="co2">—</h3><p>kg CO₂ saved monthly (≈2.1 kg per avoided return trip)</p></div>
+<div class="step"><h3 id="money">—</h3><p>saved monthly in reverse-logistics cost (≈$12 per return)</p></div></div></section>
+
+<section id="faq"><h2>FAQ for judges & shoppers</h2>
+<details open><summary>How do I test the try-on?</summary><p>Open this page, tap <b>Try it on</b> under any product, upload a full-body photo (or take one), confirm you are 12+ / have permission, and wait a few seconds. That is the whole flow — no login, no payment, no install.</p></details>
+<details><summary>What powers the AI?</summary><p>The official Clothsy AI website widget (HackTheFashion Global'26 sponsor tech). The public widget key is domain-locked to this site, daily-capped to protect credits, and the secret server API key never touches the browser.</p></details>
+<details><summary>What happens to my photo?</summary><p>Photos go to Clothsy AI for generation. Per Clothsy's consent text, photos and results may be kept up to 90 days for quality checks, then deleted; photos of anyone who may be under 18 are never kept. Only upload photos you have permission to use.</p></details>
+<details><summary>Is checkout real?</summary><p>This is a hackathon demo storefront: the bag, wishlist, fit advisor and quiz all work in your browser (localStorage), but no payment is taken. A production store would connect the same widget to its real cart via <code>data-add-to-cart</code>.</p></details>
+<details><summary>How would a real store adopt this?</summary><p>Two lines of code: the Clothsy widget script plus one <code>data-clothsy-tryon</code> div per product — exactly what this page does. CerminFit adds the merchandising layer: fit advice, style quiz, wishlist comparison and impact storytelling.</p></details></section>
+
+<footer><div class="in"><div><div class="logo">🪞 Cermin<b style="color:#c4b5fd">Fit</b></div><p>See it on you, before you buy it.<br>Built solo for HackTheFashion Global'26 with Clothsy AI.</p></div>
+<div><p><b>Explore</b><br><a href="#shop">Collection</a> · <a href="#fit">Fit advisor</a> · <a href="#quiz">Style quiz</a></p><p><b>Code</b><br><a href="https://github.com/sdwous/cerminfit-ai-tryon">github.com/sdwous/cerminfit-ai-tryon</a></p></div>
+<div><p>Product photos: Unsplash.<br>Try-on AI: Clothsy AI widget.<br>No payment is processed on this demo.</p></div></div></footer>
+
+<drawer id="drawer" role="dialog" aria-label="Shopping bag"><div class="sheet"><button class="pill" id="closeDrawer" style="float:right">✕ Close</button><h3>🛍 Your bag</h3><div id="cartLines"></div><div class="line"><b>Total</b><b id="cartTotal">$0</b></div><p class="note">Demo checkout — no card, no charge. In production this connects to the store's real checkout.</p><button class="btn" id="checkout" style="width:100%">Checkout (demo)</button></div></drawer>
+<div id="toast" role="status"></div>
+
+<script>
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+const P=[
+{id:1,name:"Essential White Tee",cat:"tops",price:24,was:32,rate:4.8,rev:412,img:U("photo-1521572163474-6864f9cf17ab"),tag:"Bestseller",desc:"Heavyweight organic cotton, pre-shrunk."},
+{id:2,name:"Vintage Leather Jacket",cat:"outerwear",price:149,was:199,rate:4.9,rev:268,img:U("photo-1551028719-00167b16eac5"),tag:"Statement",desc:"Full-grain leather that breaks in beautifully."},
+{id:3,name:"Scarlet Evening Dress",cat:"dresses",price:89,was:120,rate:4.9,rev:193,img:U("photo-1595777457583-95e059d581b8"),tag:"Event pick",desc:"Fluid drape, lined bodice, pockets. Yes, pockets."},
+{id:4,name:"Straight-Leg Denim",cat:"bottoms",price:58,was:74,rate:4.7,rev:521,img:U("photo-1542272604-787c3835535d"),tag:"Wardrobe hero",desc:"Rigid denim, 1% stretch where it counts."},
+{id:5,name:"Sunset Graphic Tee",cat:"tops",price:29,was:39,rate:4.6,rev:154,img:U("photo-1576566588028-4147f3842f27"),tag:"New",desc:"Garment-dyed for a lived-in feel from day one."},
+{id:6,name:"Cloud Hoodie",cat:"outerwear",price:64,was:84,rate:4.8,rev:337,img:U("photo-1556821840-3a63f95609a7"),tag:"Cozy",desc:"Brushed fleece, double-lined hood."},
+{id:7,name:"Ivory Summer Dress",cat:"dresses",price:72,was:95,rate:4.7,rev:141,img:U("photo-1572804013309-59a88b7e92f1"),tag:"New",desc:"Breathable weave for golden-hour plans."},
+{id:8,name:"Tailored City Jacket",cat:"outerwear",price:118,was:150,rate:4.8,rev:98,img:U("photo-1591047139829-d91aecb6caea"),tag:"Limited",desc:"Structured shoulders, goes with everything."}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let wish=new Set(JSON.parse(localStorage.getItem("cf_wish")||"[]")),cart=JSON.parse(localStorage.getItem("cf_cart")||"[]"),size={};
+const money=n=>"$"+n.toFixed(0);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),3200)}
+$("#grid").innerHTML=P.map(p=>`<article class="card" data-id="${p.id}" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}" data-price="${p.price}" data-rate="${p.rate}">
+<div class="ph"><img loading="lazy" src="${p.img}" alt="${p.name}"><span class="tag">${p.tag}</span><button class="heart ${wish.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${p.name}">${wish.has(p.id)?"♥":"♡"}</button></div>
+<div class="body"><h3>${p.name}</h3><div class="meta">⭐ ${p.rate} (${p.rev} reviews) · ${p.desc}</div>
+<div class="price">${money(p.price)}<s>${money(p.was)}</s></div>
+<div class="sizes" role="group" aria-label="Size">${["XS","S","M","L","XL"].map(s=>`<button data-size="${p.id}:${s}" class="${s==="M"?"on":""}">${s}</button>`).join("")}</div>
+<div class="tryon" data-clothsy-tryon data-product-image="${p.img}" data-product-title="${p.name}" data-button-text="🪞 Try it on me" data-button-color="#6d28d9" data-radius="12px"></div>
+<div class="row"><button class="add" data-add="${p.id}">Add to bag</button></div></div></article>`).join("");
+P.forEach(p=>size[p.id]="M");
+function sync(){ $("#wishN").textContent=wish.size;$("#cartN").textContent=cart.length;
+ localStorage.setItem("cf_wish",JSON.stringify([...wish]));localStorage.setItem("cf_cart",JSON.stringify(cart));
+ $("#cartLines").innerHTML=cart.length?cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);return `<div class="line"><span>${p.name} · size ${c.size}</span><span>${money(p.price)} <button class="pill" data-del="${i}" aria-label="Remove">✕</button></span></div>`}).join(""):"<p class='note'>Your bag is empty — try something on first 🪞</p>";
+ $("#cartTotal").textContent=money(cart.reduce((a,c)=>a+P.find(x=>x.id===c.id).price,0)); }
+document.addEventListener("click",e=>{const w=e.target.closest("[data-wish]"),a=e.target.closest("[data-add]"),s=e.target.closest("[data-size]"),d=e.target.closest("[data-del]");
+ if(w){const id=+w.dataset.wish;wish.has(id)?wish.delete(id):wish.add(id);w.classList.toggle("on",wish.has(id));w.textContent=wish.has(id)?"♥":"♡";toast(wish.has(id)?"Saved to wishlist ♡ Compare your try-ons there.":"Removed from wishlist");sync()}
+ if(s){const[id,sz]=s.dataset.size.split(":");size[id]=sz;s.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===s))}
+ if(a){const id=+a.dataset.add;cart.push({id,size:size[id]});sync();toast(`Added ${P.find(x=>x.id===id).name} (size ${size[id]}) to your bag 🛍`)}
+ if(d){cart.splice(+d.dataset.del,1);sync()}});
+let cat="all";function filter(){const q=$("#q").value.toLowerCase();let vis=0;
+ $$(".card").forEach(c=>{const ok=(cat==="all"||c.dataset.cat===cat)&&c.dataset.name.includes(q);c.style.display=ok?"":"none";if(ok)vis++});
+ $("#empty").hidden=vis>0;
+ const mode=$("#sort").value;$$(".card").sort((x,y)=>mode==="lo"?x.dataset.price-y.dataset.price:mode==="hi"?y.dataset.price-x.dataset.price:y.dataset.rate-x.dataset.rate).forEach((c,i)=>c.style.order=i)}
+$$("[data-cat].chip").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$("[data-cat].chip").forEach(x=>x.classList.toggle("on",x===b));filter()});
+$("#q").oninput=filter;$("#sort").onchange=filter;
+$("#cartBtn").onclick=()=>{$("#drawer").classList.add("open");sync()};$("#closeDrawer").onclick=()=> $("#drawer").classList.remove("open");
+$("#drawer").onclick=e=>{if(e.target.id==="drawer")e.target.classList.remove("open")};
+$("#wishBtn").onclick=()=>toast(wish.size?`♡ ${wish.size} piece(s) saved: ${[...wish].map(id=>P.find(p=>p.id===id).name).join(", ")}`:"Tap ♡ on any piece to save it for comparison.");
+$("#checkout").onclick=()=>toast(cart.length?"🎉 Demo order placed — no payment taken. In production, this is your real checkout.":"Your bag is empty — add a piece first.");
+$("#fitGo").onclick=()=>{const h=+$("#h").value,w=+$("#w").value,pref=+$("#pref").value;if(!h||!w)return toast("Enter height and weight first.");
+ const bmi=w/((h/100)**2);let i=bmi<18.5?1:bmi<21?2:bmi<24?3:bmi<28?4:5;if(h>178)i++;if(h<158)i--;i=Math.max(0,Math.min(5,i+pref));
+ const sizes=["XS","S","M","L","XL","XXL"],s=sizes[i];
+ $("#fitOut").innerHTML=`<span>Your recommended size</span><br><b>${s}</b><p>Based on ${h} cm / ${w} kg (BMI ${bmi.toFixed(1)}) and your fit preference. For the Scarlet Evening Dress, ${i>0?"size "+sizes[i-1]+" gives a closer silhouette":"stay with "+s}; for Straight-Leg Denim, true-to-size ${s} keeps the intended drape. Try it on above, then pick ${s} before adding to bag.</p>`;
+ P.forEach(p=>{size[p.id]=s==="XXL"?"XL":s});$$("[data-size]").forEach(b=>b.classList.toggle("on",b.dataset.size.endsWith(":"+(s==="XXL"?"XL":s))));toast(`Size ${s} applied across the collection 📏`)};
+const quiz={};$$(".opts").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{quiz[g.dataset.q]=b.dataset.v;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
+$("#quizGo").onclick=()=>{if(!quiz.occ||!quiz.bud)return toast("Answer both quiz questions first 🎨");
+ let pool=P.filter(p=>p.cat===quiz.occ);pool.sort((a,b)=>quiz.bud==="lo"?a.price-b.price:b.rate-a.rate);const p=pool[0];
+ $("#quizOut").innerHTML=`<b style="font-size:22px">✨ Your match: ${p.name}</b><p class="note">⭐ ${p.rate} · ${money(p.price)} — ${p.desc}</p><p><a class="btn" href="#shop">Try it on now 🪞</a></p>`;
+ cat="all";$$("[data-cat].chip").forEach(x=>x.classList.toggle("on",x.dataset.cat==="all"));$("#q").value=p.name.split(" ")[0];filter()};
+function impact(){const n=+$("#orders").value;$("#ordersN").textContent=n.toLocaleString();const avoided=Math.round(n*.25*.38);
+ $("#retAvoid").textContent=avoided.toLocaleString();$("#co2").textContent=Math.round(avoided*2.1).toLocaleString()+" kg";$("#money").textContent=money(avoided*12)}
+$("#orders").oninput=impact;impact();sync();filter();
+$$("[data-count]").forEach(el=>{const end=+el.dataset.count;let v=0;const t=setInterval(()=>{v+=Math.ceil(end/30);if(v>=end){v=end;clearInterval(t)}el.textContent=v+(end===38?"%":"")},40)});
+</script>
+<script src="https://api.clothsyai.fabricvton.com/widget/v1.js" data-key="clothsy_pub_JgBAAZ_1_6zWs0451FwEBenLxqUc2GKIkaz1qvzMfTA" defer></script>
+</body></html>
