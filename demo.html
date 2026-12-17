@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><title>CerminFit demo video</title>
+<body style="font-family:system-ui;background:#14101f;color:#fff;text-align:center;padding:24px">
+<h1>🪞 CerminFit — demo video recorder</h1><p>80-second narrated-by-captions walkthrough. Press record, wait, then download the WebM.</p>
+<canvas id=c width=1280 height=720 style="max-width:96vw;border-radius:18px;background:#000"></canvas>
+<p><button id=go style="font-size:20px;padding:14px 28px;border-radius:14px;border:0;background:#6d28d9;color:#fff;font-weight:800">▶ Record demo video</button></p>
+<p id=st></p><p><a id=dl download="cerminfit-demo.webm" style="color:#c4b5fd;font-size:20px;font-weight:800"></a></p>
+<script>
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1280&q=80`;
+const S=[
+["photo-1483985988355-763728e1935b","🪞 CerminFit","See it on you, before you buy it. An AI virtual try-on storefront for HackTheFashion Global'26, powered by Clothsy AI."],
+["photo-1445205170230-053b83016050","The problem","Fashion returns run at 20 to 30 percent. Shoppers guess how clothes look and fit, then ship them back."],
+["photo-1595777457583-95e059d581b8","Pick a piece","Browse eight curated pieces. Every product has a Try it on me button, sizes, ratings and a wishlist heart."],
+["photo-1529139574466-a303027c1d8b","Add one photo","Upload a full-body photo. Clothsy AI renders the garment on you in seconds, keeping fabric and drape true."],
+["photo-1551028719-00167b16eac5","See yourself in it","Compare a leather jacket, a dress and denim on your own body, side by side, before spending a cent."],
+["photo-1434389677669-e08b4cac3105","Fit advisor + style quiz","Height, weight and fit preference give your size. A 30-second quiz matches occasion and budget to a piece."],
+["photo-1567401893414-76b7b1e5a7a5","Why it matters","Confident choices mean fewer returns: less cost for stores, less CO2 for everyone. Try the impact calculator."],
+["photo-1490481651871-ab68de25d43d","Try it now","sdwous.github.io/cerminfit-ai-tryon — no login, no card, no install. CerminFit: see it on you first."]];
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const imgs=S.map(s=>{const i=new Image();i.crossOrigin='anonymous';i.src=U(s[0]);return i});
+function wrap(t,px,py,mw,lh){const w=t.split(' ');let line='',y=py;for(const word of w){const test=line?line+' '+word:word;if(x.measureText(test).width>mw&&line){x.fillText(line,px,y);line=word;y+=lh}else line=test}if(line)x.fillText(line,px,y);return y}
+function draw(i,prog){const im=imgs[i];x.fillStyle='#14101f';x.fillRect(0,0,1280,720);
+ if(im.complete&&im.naturalWidth){const sc=Math.max(1280/im.naturalWidth,720/im.naturalHeight)*(1+prog*.06);const w=im.naturalWidth*sc,h=im.naturalHeight*sc;x.drawImage(im,(1280-w)/2,(720-h)/2,w,h)}
+ const g=x.createLinearGradient(0,300,0,720);g.addColorStop(0,'rgba(20,16,31,0)');g.addColorStop(1,'rgba(20,16,31,.93)');x.fillStyle=g;x.fillRect(0,0,1280,720);
+ x.fillStyle='#c4b5fd';x.font='800 26px system-ui';x.fillText('CERMINFIT · HACKTHEFASHION GLOBAL 26',64,84);
+ x.fillStyle='#fff';x.font='900 64px system-ui';wrap(S[i][1],64,500,1150,70);
+ x.font='400 34px system-ui';x.fillStyle='#e9e2f5';wrap(S[i][2],64,585,1150,44);
+ x.fillStyle='rgba(255,255,255,.25)';x.fillRect(64,676,1152,8);x.fillStyle='#db2777';x.fillRect(64,676,1152*((i+prog)/S.length),8)}
+draw(0,0);
+document.getElementById('go').onclick=async()=>{const st=document.getElementById('st');st.textContent='Recording… 80 seconds. Keep this tab open.';
+ const stream=cv.captureStream(30);const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000});const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));const a=document.getElementById('dl');a.href=url;a.textContent='⬇ Download cerminfit-demo.webm';st.textContent='Done! Video ready below.'};
+ rec.start(1000);const t0=performance.now();
+ await new Promise(res=>{function frame(){const el=(performance.now()-t0)/1000;const i=Math.min(S.length-1,Math.floor(el/10));draw(i,(el%10)/10);st.textContent='Recording… '+Math.floor(el)+'s / 80s — '+S[i][1];if(el<80)requestAnimationFrame(frame);else res()}frame()});
+ rec.stop()};
+</script>
